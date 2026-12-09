@@ -1,7 +1,13 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-// Invariant: elements are kept in insertion order (front to back);
+/**
+ * Set represents a set of elements of type D as a list in which insertion order stays visible.
+ * New elements are add at the front and older elements are moved towards the back.
+ * @param <D> the type of elements in the set
+ */
+
+// Invariant: elements are kept in insertion order, front to back
 // plus and minus do not mutate this, returning a new Set when changed.
 public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
 
@@ -28,7 +34,7 @@ public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
     private boolean containsIdentical(D target) {
         Node<D> current = head;
         while (current != null) {
-            if (current.value == target) {
+            if (current.value== target) {
                 return true;
             }
             current = current.next;
@@ -37,7 +43,7 @@ public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
     }
 
     private static <T> Node<T> removeIdenticalNode(Node<T> list, T target) {
-        if (list == null) {
+        if (list== null) {
             return null;
         }
         if (list.value == target) {
@@ -79,10 +85,10 @@ public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
 
             @Override
             public D next() {
-                if (current == null) {
+                if (current ==null) {
                     throw new NoSuchElementException();
                 }
-                D val = current.value;
+                D val =current.value;
                 current = current.next;
                 return val;
             }
