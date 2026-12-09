@@ -1,4 +1,5 @@
 /**
+ * Dhananjay Sharma
  * Entity is interface that lets us combine d with this (plus) or remove d from this (minus)
  *
  * @param <D> the type of element d
