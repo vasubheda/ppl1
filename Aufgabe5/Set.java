@@ -16,7 +16,6 @@ public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
     private static final class Node<T> {
         private final T value;
         private final Node<T> next;
-
         private Node(T value, Node<T> next) {
             this.value = value;
             this.next = next;
@@ -77,7 +76,6 @@ public class Set<D> implements Entity<D, Set<D>>, Iterable<D> {
     public Iterator<D> iterator() {
         return new Iterator<D>() {
             private Node<D> current = head;
-
             @Override
             public boolean hasNext() {
                 return current != null;

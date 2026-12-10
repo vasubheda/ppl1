@@ -1,7 +1,7 @@
 /*
     NOTE:
     Arbeitaufteilung:
-    Jay:  Store, Entity, Set, Check, BackCheck
+    Dhananjay:  Store, Entity, Set, Check, BackCheck
     Simon: Set2I, Set2, Test.java
     Vishwas: Action, Local, Global, ESet, Justifications (ESet/Set2, Set/ESet)
 
@@ -66,7 +66,22 @@
         the assertions (contracts) or the subtype decisions.
 
     Dhananjay Sharma Use of Ai: Used Claude:
-        #TODO
+
+        1. Translating the assignment and Skriptum to English.
+        Used to understand the task, and learn concepts from Skriptum
+        and those concepts that are required for solving this assignment in the Claude conversation mode.
+
+        2. Small code fixes(compile error) in the Check and BackCheck, specifically in stored method.
+
+        3. AI is used in Set.java, in toString method specifically in while loop block.
+           AI used in containsIdentical and removeIdenticalNode, specifically for while loop and if check. Logic is mine,
+           including idea of building a new list without changing the old one, is mine.
+           81-91 lines is AI used, inner class and the iterator() method I wrote myself.
+
+        4. Suggestion in code by AI, mechanical part, like long instead of int for count field, that can prevent overflow
+        at runtime.
+
+        AI was not used for design decision, commenting, assertions and code block of more than 10 lines.
 */
 
 /*
