@@ -3,7 +3,7 @@
     Arbeitaufteilung:
     Jay:  Store, Entity, Set, Check, BackCheck
     Simon: Set2I, Set2, Test.java
-    Vishwas: Action, Local, Global, ESet
+    Vishwas: Action, Local, Global, ESet, Justifications (ESet/Set2, Set/ESet)
 
     Simon Hahn Use of AI tools (Claude):
         Purpose: The AI was used to understand the assignment and the concepts
@@ -45,7 +45,25 @@
            (Claude, Anthropic) and afterwards proofread by me.
 
     Vishwas Vikram Bheda Use of Ai:
-        #TODO
+        I used AI (Claude) for these reasons:
+        1. I translated the assignment to English.
+        2. Also to understand and learn the terminology and concepts of genericity: bounded type parameters, wildcards (? extends / ? super) and why raw types and casts are prohibited.
+        3. Provided it the slides to understand when to use ? super vs ? extends (e.g. Store<? super K, E>).
+        4. Clarified the meaning of "identical" in Store (footnote 1): keys are compared with == and not equals, which is why Action looks up keys with == (Action.findEntry).
+        5. I used AI to write small pieces of code (never more than 10 lines at once). The logic was mine, I described what each piece should do and checked and adapted the result.
+           Lines: Action.java:34-41
+           Code: findEntry(k)
+           My logic that I told AI: walk my own linked list (no predefined containers allowed) and return the entry whose key is identical (==) to k, or null.
+           Lines: Action.java:55-63
+           Code: body of store(k, v)
+           My logic that I told AI: ignore k == null, overwrite the value if the key already exists, otherwise add a new entry at the front, so stored(x) for other keys is not affected.
+           Lines: ESet.java:18-26
+           Code: body of plus()
+           My logic that I told AI: for every k from second() and every d from iterator(k), do
+           d.store(k, d.stored(k).plus(d)). minus() (ESet.java:33-41) is my copy of it with minus.
+
+        AI was NOT used to design the approach, the class structure, the type parameter bounds,
+        the assertions (contracts) or the subtype decisions.
 
     Dhananjay Sharma Use of Ai: Used Claude:
         #TODO
@@ -54,11 +72,22 @@
 /*
     Sub-Type Relationships (with Counterexamples):
     ESet is Subtype of Set2:
+        Cause: ESet<D, K, E> extends Set2<D, K, E> and only adds plus() and minus(), everything else is inherited.
+        plus()/minus() only replace values inside the entries (any client can do that with d.store), never entries
+        or keys, so all Set2 assertions still hold.
+        Example: ESet a is used as Set2 (eAsSet2 = a), the same checkSet2 assertions hold as for a normal Set2.
     Set2 is NOT Subtype of ESet:
+        Cause: Set2 has no plus() and minus(), and Set2 allows E that is no Entity.
+        Counterexample: Set2<Check<Integer>, Check<Integer>, Integer> is required, Integer is no Entity.
     Set is NOT Subtype of Set2:
     Set2 is NOT Subtype of Set:
     Set is NOT Subtype of ESet:
+        Cause: Set is a list of elements, it has no entries and keys, so no add, add2, second() or iterator(k).
+        Counterexample: a Set<String> has no add2(k), so it cannot be used where an ESet is expected.
     ESet is NOT Subtype of Set:
+        Cause: ESet is no Entity. Set never changes after it is created (plus(d)/minus(d) return a new Set),
+        ESet changes like Set2.
+        Counterexample: after e.add(x) the same ESet e has one more entry, a Set s can never get one more element.
     Check is NOT Subtype of BackCheck:
     BackCheck is NOT Subtype of Check:
 */
