@@ -3,7 +3,7 @@
     Arbeitaufteilung:
     Dhananjay:  Store, Entity, Set, Check, BackCheck
     Simon: Set2I, Set2, Test.java
-    Vishwas: Action, Local, Global, ESet, Justifications (ESet/Set2, Set/ESet, Set/Set2, Check/BackCheck)
+    Vishwas: Action, Local, Global, ESet, Justifications (ESet/Set2, Set/ESet)
 
     Simon Hahn Use of AI tools (Claude):
         Purpose: The AI was used to understand the assignment and the concepts
@@ -99,8 +99,7 @@
         Set2 needs entries that are a Store, the elements of a Set can be anything.
         Counterexample: Set<String> is required (in Check<Set<String>>), String is no Store, so there is no Set2 for it.
     Set2 is NOT Subtype of Set:
-        Cause: Set2 is no Entity, it has no plus(d)/minus(d) that return a new Set. Set never changes after it is
-        created, Set2 does. Set's iterator goes over all elements front to back, Set2's iterator() only over entries
+        Cause: Set2 is no Entity, it has no plus(d)/minus(d) that return a new Set. Set never changes after it is created, Set2 does. Set's iterator goes over all elements front to back, Set2's iterator() only over entries
         with values for all keys, in any order.
         Counterexample: after s2.add(x) the same Set2 s2 has one more entry, a Set s can never get one more element.
     Set is NOT Subtype of ESet:
@@ -111,16 +110,11 @@
         ESet changes like Set2.
         Counterexample: after e.add(x) the same ESet e has one more entry, a Set s can never get one more element.
     Check is NOT Subtype of BackCheck:
-        Cause: Check<V> is a Store<Check<V>, V>, BackCheck is a Store<BackCheck, Set<BackCheck>>. Check would have
-        to be Store twice with different type arguments, Java does not allow that. Check's V can be anything,
-        BackCheck's value is always a Set<BackCheck>.
+        Cause: Check<V> is a Store<Check<V>, V>, BackCheck is a Store<BackCheck, Set<BackCheck>>. Check would have to be Store" twice with different type arguments, Java does not allow that. Check's V can be anything, BackCheck's value is always a Set<BackCheck>.
         Counterexample: Check<String> is required, its stored(k) returns a String, not a Set<BackCheck>.
     BackCheck is NOT Subtype of Check:
-        Cause: BackCheck extends Check<Set<BackCheck>> would make BackCheck a Store<Check<Set<BackCheck>>, ...>,
-        but it has to be a Store<BackCheck, ...>, the same interface twice with different type arguments
-        (compiler error: "Store cannot be inherited with different arguments").
-        Counterexample: Check<Set<BackCheck>>.stored(k) accepts every Check<Set<BackCheck>> as key,
-        BackCheck.stored(k) only a BackCheck.
+        Cause: BackCheck extends Check<Set<BackCheck>> would make BackCheck a Store<Check<Set<BackCheck>>, ...>, but it has to be a Store<BackCheck, ...>, the same interface twice with different type arguments (compiler error: "Store cannot be inherited with different arguments").
+        Counterexample: Check<Set<BackCheck>>.stored(k) accepts every Check<Set<BackCheck>> as key, BackCheck.stored(k) only a BackCheck.
 */
 
 import java.util.Iterator;
