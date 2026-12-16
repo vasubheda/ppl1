@@ -8,7 +8,8 @@
         purpose = "translating and understanding the exercise and notes to English",
         prompt = "1. Translate this assignment to English. Keep the format as same as original pdf." +
                 "2. Now refer to the attached notes in the project. " +
-                "Explain all the concepts which will be going to use in this assignment and assignment also has mentioned the topic section which will use full."
+                "Explain all the concepts which will be going to use in this assignment and assignment also has mentioned the topic section which will use full." +
+                "3. give all the requiment in the classes which mentioned is the assignment clearly in points"
 )
 public abstract class Thing{
     private Place place;
