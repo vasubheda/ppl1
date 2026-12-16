@@ -1,3 +1,4 @@
+@Responsible(Responsible.JAY)
 public class Spray extends Thing{
     public boolean fitsInto(Place p){
         return p.acceptsSpray();

@@ -1,3 +1,4 @@
+@Responsible(Responsible.JAY)
 public class Umbrella extends Thing{
     public boolean fitsInto(Place p) {
         return p.acceptsUmbrella();

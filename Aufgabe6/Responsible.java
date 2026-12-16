@@ -7,7 +7,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 public @interface Responsible {
-    String JAY = "Jay";
+    String JAY = "Dhananjay";
     String SIMON = "Simon";
     String VISHWAS = "Vishwas";
 
