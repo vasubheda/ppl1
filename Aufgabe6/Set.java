@@ -11,8 +11,15 @@
 @AIUse(
         person = Responsible.VISHWAS,
         tool = "Claude Code (model: Claude Opus 5.5)",
-        purpose = "",
-        prompt = ""
+        purpose = "To add the logic inside `add`",
+        prompt = """
+        I want to write the logic of adding the node in the set, the logic goes like this :
+        if the first node is null, assign the new element to 'first'
+        or else, add the new element in 'last.next'
+        then move the pointer of 'last' to the newly added 'node'
+        then increase the size by 1.
+        The check of 'if element is null or if the element is already in the set' is already done, so you only need to add the logic I told you, and nothing else, and no comments.
+        """
 )
 public class Set {
     private Node first;

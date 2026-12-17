@@ -20,16 +20,36 @@ import java.util.function.Function;
 @AIUse(
         person = Responsible.VISHWAS,
         tool = "Claude Code (model: Claude Opus 5.5)",
-        purpose = "",
+        purpose = "to translate and understand the assignment",
         prompt = """
-
+        I've added the Aufgabe6 pdf, it is currently in german, so I want you to translate the assignment and give me the english version pdf.
+        Once you've done that, please read the assignment and read the slides(available here in the folder), explain the content from the slides step by step so that I have the full understanding to solve the assignment, once you've explained slides to me, I will read the slides themselves and ask you my doubts.
 """
 )
 @AIUse(
         person = Responsible.VISHWAS,
         tool = "Claude Code (model: Claude Opus 5.5)",
-        purpose = "",
-        prompt = ""
+        purpose = "to extend printSignaturesAndAssertions() through the logic I decided",
+        prompt = """
+        In Report.java, extend printSignaturesAndAssertions(), the extension logic is below. You should only generate 10 lines max, and do not change anything else.
+        the logic :
+        1. Print 4 spaces followed by signature(member)
+        2. Call printMemberAssertions(member, "") and then Loop with for (Class<?> supertype : supertypes), reusing the existing local variable supertypes.
+        3. In that inner loop, store overridden in a local variable Method overridden.
+        4. If overridden is not null, call printMemberAssertions(overridden, from(supertype))
+
+        Use existing helpers members, signature, printMemberAssertions, overridden and from. Do not add comments
+        """
+)
+@AIUse(
+        person = Responsible.VISHWAS,
+        tool = "Claude Code (model: Claude Opus 5.5)",
+        purpose = "To count the units, members and assertions each person is responsible for, to show how the work is being distributed across the team.",
+        prompt = """
+        In Report.java, after the declarations of unitCount, memberCount and assertionCount, add a loop over 'units' and max =10 lines.
+        If responsible(unit).equals(person) - increment unitCount
+        add members(unit).size() to memberCount and add countAssertions(unit) to assertionCount, no comments and change nothing else.
+"""
 )
 public class Report {
     private static final String LINE = "=".repeat(80);
