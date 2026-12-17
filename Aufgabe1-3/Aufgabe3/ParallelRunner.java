@@ -13,6 +13,9 @@ import java.util.function.Supplier;
     Modul: the class is a modul, it is never instantiated, it only offers static procedures that run
     simulations.
 */
+// STYLE : parallel. simulateAllParallel gives every location to the thread pool as its own task and waits for all of them.
+// The tasks share only the constants, every task changes only its own location, so no synchronized is needed.
+// simulateAllSequential and benchmark are procedural, time is functional (higher-order, it gets the action as a parameter).
 final class ParallelRunner {
 
     private ParallelRunner() {

@@ -21,12 +21,16 @@ public class FlashFreeze extends Calamity {
     public String getName() {
         return "Flash freeze";
     }
+    // precondition: same as in Calamity, nothing extra is needed.
+    // postcondition: result is the formula F from above, the weather is only read.
     protected double score(Weather w, double cc, double rg) {
         return A * cc + B * rg - C * norm(w, SimConstants.TEMP) - D * norm(w, SimConstants.HUMIDITY);
     }
     protected double threshold() {
         return THRESHOLD;
     }
+    // precondition: same as in Calamity.
+    // postcondition: temperature and humidity went down (not over the range), all other indicators stay the same.
     protected void applyEffect(Weather w, double severity) {
         w.changeIndicator(SimConstants.TEMP, -shock(SimConstants.TEMP, severity));
         w.changeIndicator(SimConstants.HUMIDITY, -shock(SimConstants.HUMIDITY, severity));

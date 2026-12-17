@@ -110,6 +110,8 @@ public class Test {
         */
 
         //parallel part:
+        // STYLE : functional for the factory (a lambda that creates new locations on every call), parallel for simulateAllParallel.
+        // The loop after it is procedural, it runs only when all the simulations are finished.
 
         Supplier<List<Location>> factory = () -> {
             List<Location> locs = new ArrayList<>();

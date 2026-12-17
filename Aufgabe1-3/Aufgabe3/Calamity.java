@@ -57,6 +57,10 @@ public abstract class Calamity {
      * In the cooldown time after the last start nothing happens. Otherwise the formula is calculated and if it
      * is over the threshold, the calamity starts and changes the weather. Returns true only on the day it starts.
      *
+     * precondition: weather and random are not null, climateCoefficient >= SimConstants.A_MIN, called once per day.
+     * postcondition: true = the calamity started, weather was changed by applyEffect and severity is in [SEVERITY_LOW, SEVERITY_MAX].
+     * false = weather and severity are not changed.
+     *
      * Style: Object oriented
      */
     // Good: (Dynamic binding) daily procedure is written once in this final method.
@@ -84,15 +88,25 @@ public abstract class Calamity {
     public double getSeverity() {
         return severity;
     }
-    /** name of the calamity e.g. Drought */
+    /** name of the calamity e.g. Drought
+     * postcondition: result is not null and always the same. No state is changed.
+     */
     public abstract String getName();
-    /** value of the trigger formula F for today; cc = climate coefficient above A_MIN, rg = random number N(0,1) */
+    /** value of the trigger formula F for today; cc = climate coefficient above A_MIN, rg = random number N(0,1)
+     * precondition: weather is not null, cc >= 0.
+     * postcondition: result is F, the weather is only read. No state is changed.
+     */
     protected abstract double score(Weather weather, double cc, double rg);
 
-    /** F has to be over this value for the calamity to happen */
+    /** F has to be over this value for the calamity to happen
+     * postcondition: result is always the same for one calamity. No state is changed.
+     */
     protected abstract double threshold();
 
-    /** changes the indicators of the weather with the given severity */
+    /** changes the indicators of the weather with the given severity
+     * precondition: weather is not null, severity in [SEVERITY_LOW, SEVERITY_MAX].
+     * postcondition: only the indicators of this calamity are changed, all of them stay in their range.
+     */
     protected abstract void applyEffect(Weather weather, double severity);
 
     // Helpers for the subclasses

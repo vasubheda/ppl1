@@ -12,6 +12,7 @@ import java.util.Map;
  * GOOD (procedural #4, weak coupling): the simulation reaches Location, Weather, PublicAcceptance, LogInformation and Infrastructure ONLY through this class.
  * If another implementation has different method names, only this file changes.
  * We chose this over calling the getters directly in BudgetSimulation, which would have spread the dependency over the whole loop.
+ * precondition for all methods with a location: location is not null.
  */
 public final class TeamAdapter {
     private TeamAdapter() {
@@ -67,6 +68,10 @@ public final class TeamAdapter {
      * @param measureName name of the bought measure (e.g. "Water reservoir")
      * @param indicators  indicator indexes (SimConstants.TEMP ...) the measure is linked to
      * @param amount      what was added: purchases of a medium-term measure, new whole levels of a long-term one
+     *
+     * precondition: measureName is not null, indicators contains only valid indicator indexes (0..6).
+     * postcondition: the value of every linked indicator in the entry with this name grew by amount.
+     * Nothing is changed if indicators is empty or amount <= 0.
      */
     public static void addInfrastructure(Location location, String measureName, int[] indicators, int amount) {
         if (indicators.length == 0 || amount <= 0) {
@@ -107,6 +112,8 @@ public final class TeamAdapter {
     /**
      * Lets the weather of the location create the next day. The simulation gives the last 0..10 days
      * (oldest first, each as double[7]) and the climate coefficient.
+     * precondition: climateCoefficient >= SimConstants.A_MIN, called once per simulated day.
+     * postcondition: the weather is one day further, last10Days is not changed.
      */
     public static void advanceWeather(Location location, List<double[]> last10Days, double climateCoefficient) {
         location.getWeather().nextDay(last10Days, climateCoefficient);
@@ -115,6 +122,8 @@ public final class TeamAdapter {
     /**
      * Lets each calamity check for today and possibly shock the weather of the location.
      * The calamity objects own their own formulas cooldowns and effects the simulation only triggers the daily check.
+     * precondition: calamities and random are not null, called once per day after advanceWeather.
+     * postcondition: the weather is only changed by the calamities that started today.
      */
     public static void advanceCalamities(Location location, List<Calamity> calamities, double climateCoefficient, Random random) {
         Weather weather = location.getWeather();
@@ -127,6 +136,7 @@ public final class TeamAdapter {
      * Lets the built infrastructure of the location influence the weather:
      * every infrastructure pulls the indicators it affects a bit back toward normal (resilience).
      * The more was invested in a measure, the stronger but saturating the effect (SimConstants.infrastructureStrength), so infrastructure makes the weather calmer without ever fully controlling it.
+     * postcondition: only the weather is changed, the infrastructure stays the same.
      */
     public static void applyInfrastructure(Location location, double climateCoefficient) {
         Weather weather = location.getWeather();
@@ -158,6 +168,8 @@ public final class TeamAdapter {
 
     // ------------------------------------------------- Public acceptance
     // gives the monthly indicator means to the PA object, which calculates the honest PA and the causes
+    // precondition: monthlyMeans.length == SimConstants.INDICATOR_COUNT.
+    // postcondition: the PA of the location is not higher than before, getCauses() has only valid indicator indexes.
     public static PaReport updatePublicAcceptance(Location location, double[] monthlyMeans) {
         PAResult r = location.getPublicAcceptance().update(monthlyMeans);
         List<Integer> causes = new ArrayList<>();
