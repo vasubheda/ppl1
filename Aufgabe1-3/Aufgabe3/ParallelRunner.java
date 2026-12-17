@@ -7,13 +7,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /*
     Modulisationunit of the class:
     Modul: the class is a modul, it is never instantiated, it only offers static procedures that run
     simulations.
 */
-final class ParallelRunner {
+public final class ParallelRunner {
 
     private ParallelRunner() {
     }
@@ -25,7 +27,7 @@ final class ParallelRunner {
      * and the simulations are independent (they only share immutable constants) so that running them in parallel is safe.
      * postcondition: every location has been simulated exactly as if the simulations had run one after another.
      */
-    static void simulateAllParallel(List<Location> locations) {
+    public static void simulateAllParallel(List<Location> locations) {
         int threads = Runtime.getRuntime().availableProcessors();
         ExecutorService pool = Executors.newFixedThreadPool(threads);
         List<Future<?>> futures = new ArrayList<>();
@@ -67,7 +69,7 @@ final class ParallelRunner {
      * precondition: factory != null and returns a fresh, non-empty list of fresh locations on every call
      * postcondition: two independent runs were executed and timed; nothing is returned
      */
-    static void benchmark(Supplier<List<Location>> factory) {
+    public static void benchmark(Supplier<List<Location>> factory) {
         long seq = time(() -> simulateAllSequential(factory.get()));
         long par = time(() -> simulateAllParallel(factory.get()));
 
@@ -76,6 +78,41 @@ final class ParallelRunner {
         System.out.printf("sequential      : %d ms%n", seq);
         System.out.printf("parallel        : %d ms%n", par);
         System.out.printf("speedup         : %.2fx%n", par == 0 ? 0.0 : (double) seq / par);
+    }
+
+    /**
+     * runs the whole set of locations several times (runs repetitions) at the same time, every repetition
+     * on its own fresh set of locations, and prints for every location the average, minimum and maximum
+     * total score over all repetitions.
+     * precondition: factory != null and returns a fresh, non-empty list of fresh locations in always the
+     *   same order on every call; runs >= 1.
+     * postcondition: runs * (number of locations) simulations were executed, one table line per location
+     *   was printed; nothing is returned and no location given from outside is changed.
+     */
+
+    public static void monteCarlo(Supplier<List<Location>> factory, int runs) {
+        List<List<Location>> repetitions = IntStream.range(0, runs).parallel()
+                .mapToObj(r -> {
+                    List<Location> locations = factory.get();
+                    locations.forEach(BudgetSimulation::simulation);
+                    return locations;
+                })
+                .collect(Collectors.toList());
+
+        System.out.printf("%n===== Monte Carlo: %d runs per location, computed in parallel =====%n", runs);
+        System.out.printf("%-14s %8s %8s %8s%n", "location", "average", "min", "max");
+        int count = repetitions.get(0).size();
+        for (int i = 0; i < count; i++) {
+            int index = i;
+            List<Double> scores = repetitions.parallelStream()
+                    .map(locations -> Evaluation.evaluate(locations.get(index).getLogInformation()).getTotal())
+                    .collect(Collectors.toList());
+            double average = scores.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
+            double min = scores.stream().mapToDouble(Double::doubleValue).min().orElse(0.0);
+            double max = scores.stream().mapToDouble(Double::doubleValue).max().orElse(0.0);
+            String name = repetitions.get(0).get(index).getLogInformation().getLocationName();
+            System.out.printf("%-14s %8.1f %8.1f %8.1f%n", name, average, min, max);
+        }
     }
 
     /**
