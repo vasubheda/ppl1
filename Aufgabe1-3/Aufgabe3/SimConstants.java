@@ -120,6 +120,8 @@ public final class SimConstants {
 
     // ------------------------------------------------------------- helpers
     // GOOD (procedural #3): pure static functions, no global state is read or written, the control flow has no branches.
+    // precondition: indicator is a valid index (0..6), lo <= hi.
+    // postcondition: range > 0, normalise is in [0,1], clamp is in [lo,hi]. No state is changed.
     public static double range(int indicator) {
         return INDICATOR_MAX[indicator] - INDICATOR_MIN[indicator];
     }

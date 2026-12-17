@@ -21,12 +21,16 @@ public class Flood extends Calamity {
     public String getName() {
         return "Flood";
     }
+    // precondition: same as in Calamity, nothing extra is needed.
+    // postcondition: result is the formula F from above, the weather is only read.
     protected double score(Weather w, double cc, double rg) {
         return A * cc + B * rg + C * norm(w, SimConstants.WATER) + D * norm(w, SimConstants.HUMIDITY);
     }
     protected double threshold() {
         return THRESHOLD;
     }
+    // precondition: same as in Calamity.
+    // postcondition: water reserve and humidity went up (not over the range), all other indicators stay the same.
     protected void applyEffect(Weather w, double severity) {
         w.changeIndicator(SimConstants.WATER, shock(SimConstants.WATER, severity));
         w.changeIndicator(SimConstants.HUMIDITY, shock(SimConstants.HUMIDITY, severity));
