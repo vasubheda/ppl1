@@ -53,6 +53,8 @@ public class Evaluation {
         /**
          * holds the four partial scores (each 0..1) and the total grade (0..100) of one run.
          * The values are set once in the constructor and can only be read with getters.
+         * precondition: climate, acceptance, calamity and budget are in [0,1]
+         * postcondition: the four partial scores are stored, total = 100 * weighted sum, so total is in [0,100]
          */
 
         private Score(double climate, double acceptance, double calamity, double budget) {
@@ -109,9 +111,11 @@ public class Evaluation {
 
     /**
      * builds the four partial scores from the log data and combines them into the Score object
+     * precondition: log != null
+     * postcondition: returns a new Score built from the data in log, log is unchanged, nothing is printed
      */
 
-    private static Score evaluate(LogInformation log) {
+    static Score evaluate(LogInformation log) {
         double climate    = scoreClimate(log.getYearlyClimateCoefficients());
         double acceptance = scoreAcceptance(log.getMonthlyRecords());
         double calamity   = scoreCalamity(log.getMonthlyRecords());

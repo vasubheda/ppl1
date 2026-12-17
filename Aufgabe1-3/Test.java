@@ -1,4 +1,4 @@
-package Aufgabe3;
+import Aufgabe3.*;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -51,6 +51,8 @@ public class Test {
      * which calculates the score of the run and prints the summary.
      * precondition: class {@link BudgetSimulation} with method {@link BudgetSimulation#simulation(Location)},
      * and class {@link Evaluation} with method {@link Evaluation#startEvaluation(LogInformation)}
+     * postcondition: all 10 locations were simulated in parallel, evaluated and analysed (printed)
+     * then the sequential/parallel benchmark and the parallel Monte Carlo table were printed
      */
     public static void main(String[] args) {
         // pre parallel part:
@@ -134,12 +136,13 @@ public class Test {
         }
 
         ParallelRunner.benchmark(factory);
-
+        ParallelRunner.monteCarlo(factory, 4);
 
     }
 
     /**
      * per-location normal shift: {temp, water, humidity, fineDust, wind}, mapped to SimConstants indexes
+     * postcondition: returns a new array of length 7 in SimConstants index order, CO2 and cloudiness are 0.0
      */
     private static double[] shift(double temp, double water, double humidity, double fineDust, double wind) {
         return new double[]{temp, water, 0.0, humidity, fineDust, 0.0, wind};
